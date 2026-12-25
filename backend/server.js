@@ -54,6 +54,15 @@ app.use('/api/reconciliations', reconciliationRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/notifications', notificationRoutes);
 
+// Serve React frontend
+const path = require('path');
+const dist = path.join(__dirname, '../frontend/dist');
+app.use(express.static(dist));
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+  res.sendFile(path.join(dist, 'index.html'));
+});
+
 // Error Handling
 app.use(notFound);
 app.use(errorHandler);
